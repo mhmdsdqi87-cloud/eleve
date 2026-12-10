@@ -1,0 +1,84 @@
+FAIL collection-women.jpg
+FAIL collection-men.jpg
+FAIL lookbook-1.jpg
+FAIL collection-evening.jpg
+FAIL lookbook-3.jpg
+FAIL lookbook-2.jpg
+FAIL about-atelier.jpg
+FAIL product-silk-slip-dress.jpg
+FAIL product-wool-tailored-coat.jpg
+FAIL product-cashmere-crewneck.jpg
+FAIL product-pleated-midi-skirt.jpg
+FAIL product-satin-evening-gown.jpg
+FAIL product-tailored-trousers-women.jpg
+FAIL product-poplin-shirt-women.jpg
+FAIL product-double-breasted-blazer.jpg
+FAIL product-merino-turtleneck.jpg
+FAIL product-poplin-shirt-men.jpg
+FAIL product-overcoat-men.jpg
+FAIL product-wool-trousers-men.jpg
+FAIL product-leather-tote.jpg
+FAIL product-silk-scarf.jpg
+OK   hero-main.jpg
+OK   collection-tailoring.jpg
+--- retry pass (sequential) ---
+SKIP hero-main.jpg
+OK   collection-women.jpg
+OK   collection-men.jpg
+SKIP collection-tailoring.jpg
+OK   collection-evening.jpg
+OK   lookbook-1.jpg
+OK   lookbook-2.jpg
+OK   lookbook-3.jpg
+OK   about-atelier.jpg
+FAIL product-silk-slip-dress.jpg
+FAIL product-wool-tailored-coat.jpg
+FAIL product-cashmere-crewneck.jpg
+FAIL product-pleated-midi-skirt.jpg
+FAIL product-satin-evening-gown.jpg
+FAIL product-poplin-shirt-women.jpg
+FAIL product-tailored-trousers-women.jpg
+FAIL product-double-breasted-blazer.jpg
+FAIL product-merino-turtleneck.jpg
+FAIL product-overcoat-men.jpg
+FAIL product-poplin-shirt-men.jpg
+FAIL product-wool-trousers-men.jpg
+FAIL product-leather-tote.jpg
+FAIL product-silk-scarf.jpg
+--- verify ---
+PRESENT hero-main.jpg 69599 bytes
+PRESENT collection-women.jpg 142879 bytes
+PRESENT collection-men.jpg 88786 bytes
+PRESENT collection-tailoring.jpg 58088 bytes
+PRESENT collection-evening.jpg 60304 bytes
+PRESENT lookbook-1.jpg 97974 bytes
+PRESENT lookbook-2.jpg 116996 bytes
+PRESENT lookbook-3.jpg 62566 bytes
+PRESENT about-atelier.jpg 73692 bytes
+MISSING product-silk-slip-dress.jpg
+MISSING product-wool-tailored-coat.jpg
+MISSING product-cashmere-crewneck.jpg
+MISSING product-pleated-midi-skirt.jpg
+MISSING product-satin-evening-gown.jpg
+MISSING product-poplin-shirt-women.jpg
+MISSING product-tailored-trousers-women.jpg
+MISSING product-double-breasted-blazer.jpg
+MISSING product-merino-turtleneck.jpg
+MISSING product-overcoat-men.jpg
+MISSING product-poplin-shirt-men.jpg
+MISSING product-wool-trousers-men.jpg
+MISSING product-leather-tote.jpg
+MISSING product-silk-scarf.jpg
+verify_fail=1
+total 772
+drwxr-xr-x 2 z z   4096 Dec 10 11:58 .
+drwxr-xr-x 3 z z   4096 Dec 10 11:52 ..
+-rw-r--r-- 1 z z  73692 Dec 10 11:58 about-atelier.jpg
+-rw-r--r-- 1 z z  60304 Dec 10 11:55 collection-evening.jpg
+-rw-r--r-- 1 z z  88786 Dec 10 11:55 collection-men.jpg
+-rw-r--r-- 1 z z  58088 Dec 10 11:53 collection-tailoring.jpg
+-rw-r--r-- 1 z z 142879 Dec 10 11:54 collection-women.jpg
+-rw-r--r-- 1 z z  69599 Dec 10 11:53 hero-main.jpg
+-rw-r--r-- 1 z z  97974 Dec 10 11:56 lookbook-1.jpg
+-rw-r--r-- 1 z z 116996 Dec 10 11:57 lookbook-2.jpg
+-rw-r--r-- 1 z z  62566 Dec 10 11:58 lookbook-3.jpg

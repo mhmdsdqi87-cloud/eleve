@@ -1,0 +1,98 @@
+SKIP hero-main.jpg
+SKIP collection-women.jpg
+SKIP collection-men.jpg
+SKIP collection-tailoring.jpg
+SKIP collection-evening.jpg
+SKIP lookbook-1.jpg
+SKIP lookbook-2.jpg
+SKIP lookbook-3.jpg
+SKIP about-atelier.jpg
+SKIP product-silk-slip-dress.jpg
+FAIL product-cashmere-crewneck.jpg
+FAIL product-wool-tailored-coat.jpg
+FAIL product-poplin-shirt-women.jpg
+FAIL product-tailored-trousers-women.jpg
+FAIL product-merino-turtleneck.jpg
+FAIL product-double-breasted-blazer.jpg
+OK   product-satin-evening-gown.jpg
+OK   product-pleated-midi-skirt.jpg
+OK   product-overcoat-men.jpg
+OK   product-poplin-shirt-men.jpg
+OK   product-wool-trousers-men.jpg
+OK   product-leather-tote.jpg
+OK   product-silk-scarf.jpg
+--- retry pass (sequential) ---
+SKIP hero-main.jpg
+SKIP collection-women.jpg
+SKIP collection-men.jpg
+SKIP collection-tailoring.jpg
+SKIP collection-evening.jpg
+SKIP lookbook-1.jpg
+SKIP lookbook-2.jpg
+SKIP lookbook-3.jpg
+SKIP about-atelier.jpg
+SKIP product-silk-slip-dress.jpg
+OK   product-wool-tailored-coat.jpg
+OK   product-cashmere-crewneck.jpg
+SKIP product-pleated-midi-skirt.jpg
+SKIP product-satin-evening-gown.jpg
+OK   product-poplin-shirt-women.jpg
+OK   product-tailored-trousers-women.jpg
+OK   product-double-breasted-blazer.jpg
+OK   product-merino-turtleneck.jpg
+SKIP product-overcoat-men.jpg
+SKIP product-poplin-shirt-men.jpg
+SKIP product-wool-trousers-men.jpg
+SKIP product-leather-tote.jpg
+SKIP product-silk-scarf.jpg
+--- verify ---
+PRESENT hero-main.jpg 69599 bytes
+PRESENT collection-women.jpg 142879 bytes
+PRESENT collection-men.jpg 88786 bytes
+PRESENT collection-tailoring.jpg 58088 bytes
+PRESENT collection-evening.jpg 60304 bytes
+PRESENT lookbook-1.jpg 97974 bytes
+PRESENT lookbook-2.jpg 116996 bytes
+PRESENT lookbook-3.jpg 62566 bytes
+PRESENT about-atelier.jpg 73692 bytes
+PRESENT product-silk-slip-dress.jpg 75609 bytes
+PRESENT product-wool-tailored-coat.jpg 96538 bytes
+PRESENT product-cashmere-crewneck.jpg 99761 bytes
+PRESENT product-pleated-midi-skirt.jpg 87163 bytes
+PRESENT product-satin-evening-gown.jpg 49426 bytes
+PRESENT product-poplin-shirt-women.jpg 69683 bytes
+PRESENT product-tailored-trousers-women.jpg 58293 bytes
+PRESENT product-double-breasted-blazer.jpg 111731 bytes
+PRESENT product-merino-turtleneck.jpg 82699 bytes
+PRESENT product-overcoat-men.jpg 137385 bytes
+PRESENT product-poplin-shirt-men.jpg 62256 bytes
+PRESENT product-wool-trousers-men.jpg 80259 bytes
+PRESENT product-leather-tote.jpg 92956 bytes
+PRESENT product-silk-scarf.jpg 79371 bytes
+verify_fail=0
+total 1964
+drwxr-xr-x 2 z z   4096 Dec 10 12:07 .
+drwxr-xr-x 3 z z   4096 Dec 10 11:52 ..
+-rw-r--r-- 1 z z  73692 Dec 10 11:58 about-atelier.jpg
+-rw-r--r-- 1 z z  60304 Dec 10 11:55 collection-evening.jpg
+-rw-r--r-- 1 z z  88786 Dec 10 11:55 collection-men.jpg
+-rw-r--r-- 1 z z  58088 Dec 10 11:53 collection-tailoring.jpg
+-rw-r--r-- 1 z z 142879 Dec 10 11:54 collection-women.jpg
+-rw-r--r-- 1 z z  69599 Dec 10 11:53 hero-main.jpg
+-rw-r--r-- 1 z z  97974 Dec 10 11:56 lookbook-1.jpg
+-rw-r--r-- 1 z z 116996 Dec 10 11:57 lookbook-2.jpg
+-rw-r--r-- 1 z z  62566 Dec 10 11:58 lookbook-3.jpg
+-rw-r--r-- 1 z z  99761 Dec 10 12:05 product-cashmere-crewneck.jpg
+-rw-r--r-- 1 z z 111731 Dec 10 12:07 product-double-breasted-blazer.jpg
+-rw-r--r-- 1 z z  92956 Dec 10 12:03 product-leather-tote.jpg
+-rw-r--r-- 1 z z  82699 Dec 10 12:07 product-merino-turtleneck.jpg
+-rw-r--r-- 1 z z 137385 Dec 10 12:02 product-overcoat-men.jpg
+-rw-r--r-- 1 z z  87163 Dec 10 12:02 product-pleated-midi-skirt.jpg
+-rw-r--r-- 1 z z  62256 Dec 10 12:02 product-poplin-shirt-men.jpg
+-rw-r--r-- 1 z z  69683 Dec 10 12:05 product-poplin-shirt-women.jpg
+-rw-r--r-- 1 z z  49426 Dec 10 12:02 product-satin-evening-gown.jpg
+-rw-r--r-- 1 z z  79371 Dec 10 12:03 product-silk-scarf.jpg
+-rw-r--r-- 1 z z  75609 Dec 10 12:01 product-silk-slip-dress.jpg
+-rw-r--r-- 1 z z  58293 Dec 10 12:06 product-tailored-trousers-women.jpg
+-rw-r--r-- 1 z z  96538 Dec 10 12:04 product-wool-tailored-coat.jpg
+-rw-r--r-- 1 z z  80259 Dec 10 12:03 product-wool-trousers-men.jpg

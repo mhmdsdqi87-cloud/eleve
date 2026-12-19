@@ -4482,6 +4482,35 @@ ELV.Cinema = (function () {
         nz.connect(nf); nf.connect(ng); ng.connect(bus); nz.start();
         this.runScheduler();
         this.on = true;
+        this.loadVoice();
+      },
+      /* Persian female vocalise (شور) — auto-detects assets/audio/voice-fa.mp3;
+         drop a real Persian female track there and the House replaces the vocalise */
+      loadVoice: function () {
+        var self = this;
+        if (self.voiceBuf) { if (self.on) self.playVoice(); return; }
+        if (self.voiceFailed) return;
+        fetch('assets/audio/voice-fa.mp3')
+          .then(function (r) { if (!r.ok) throw new Error('no voice asset'); return r.arrayBuffer(); })
+          .then(function (b) { return self.ctx.decodeAudioData(b); })
+          .then(function (buf) { self.voiceBuf = buf; self.voiceReady = true; if (self.on) self.playVoice(); })
+          .catch(function () { self.voiceFailed = true; });
+      },
+      playVoice: function () {
+        if (!this.voiceBuf || !this.ctx || this.voiceSrc) return;
+        var src = this.ctx.createBufferSource(); src.buffer = this.voiceBuf; src.loop = true;
+        var g = this.ctx.createGain(); g.gain.setValueAtTime(.0001, this.ctx.currentTime);
+        g.gain.setTargetAtTime(.55, this.ctx.currentTime, 2.4);
+        src.connect(g); g.connect(this.bus);
+        this.voiceSrc = src; this.voiceGain = g; src.start();
+      },
+      stopVoice: function () {
+        if (!this.voiceSrc) return;
+        var s = this.voiceSrc, g = this.voiceGain;
+        g.gain.cancelScheduledValues(this.ctx.currentTime);
+        g.gain.setTargetAtTime(.0001, this.ctx.currentTime, .9);
+        this.voiceSrc = null;
+        setTimeout(function () { try { s.stop(); } catch (e) {} }, 3500);
       },
       runScheduler: function () {
         var self = this;
@@ -4527,7 +4556,7 @@ ELV.Cinema = (function () {
       },
       set: function (on) {
         this.on = !!on;
-        if (this.on) this.start(); else this.stopScheduler();
+        if (this.on) this.start(); else { this.stopScheduler(); this.stopVoice(); }
         if (this.master && this.ctx) {
           var g = this.master.gain, ctx = this.ctx;
           g.cancelScheduledValues(ctx.currentTime);
@@ -4836,7 +4865,7 @@ ELV.Cinema = (function () {
     /* frames self-guard on document.hidden; nothing needed here */
   });
 
-  return { init: init, onRoute: onRoute, soundToggle: soundToggle, lampToggle: lampToggle, life: S.life, applyLife: applyLife, tier: function () { return TIER; } };
+  return { init: init, onRoute: onRoute, soundToggle: soundToggle, lampToggle: lampToggle, life: S.life, applyLife: applyLife, sound: function () { return S.sound; }, tier: function () { return TIER; } };
 })();
 
 /* ================================================================

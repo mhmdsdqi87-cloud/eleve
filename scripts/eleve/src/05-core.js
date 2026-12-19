@@ -89,12 +89,17 @@ ELV.hmac = (key, msg) => {
 /* ---------- i18n ---------- */
 ELV.I18N = {
   en: {
-    'nav.shop':'Shop','nav.men':'Men','nav.women':'Women','nav.new':'New Arrivals','nav.collections':'Collections','nav.best':'Best Sellers','nav.about':'About','nav.contact':'Contact','nav.account':'Account','nav.wishlist':'Wishlist','nav.bag':'Shopping Bag','nav.search':'Search','nav.menu':'Menu','nav.close':'Close','nav.admin':'Admin Panel','nav.logout':'Sign Out','nav.login':'Sign In','nav.register':'Register',
+    'nav.shop':'Shop','nav.men':'Men','nav.women':'Women','nav.new':'New Arrivals','nav.collections':'Collections','nav.best':'Best Sellers','nav.about':'About','nav.contact':'Contact','nav.account':'Account','nav.wishlist':'Wishlist','nav.bag':'Shopping Bag','nav.search':'Search','nav.menu':'Menu','nav.close':'Close','nav.admin':'Admin Panel','nav.logout':'Sign Out','nav.login':'Sign In','nav.register':'Register','nav.sound':'Ambient sound',
+    'cin.ch1':'The Entrance','cin.ch2':'Philosophy','cin.ch3':'Curated','cin.ch4':'The Craft','cin.ch5':'Best Sellers','cin.ch6':'Editorial',
+    'cin.silk.kicker':'The Atelier','cin.silk.title':'Cloth in motion','cin.silk.sub':'Silk answers light and air — watch the weave breathe.',
+    'cin.explore':'EXPLORE','cin.view':'VIEW',
+    'cin.soundOn':'Ambient sound on — mute any time from the header.','cin.soundOff':'Ambient sound muted.',
+    'cin.soundStateOn':'Sound: On','cin.soundStateOff':'Sound: Off',
     'ann.close':'Dismiss announcement',
     'hero.kicker':'Autumn — Winter Collection','hero.title1':'The Art of','hero.title2':'Modern Dressing','hero.sub':'Contemporary silhouettes, honest materials and precise tailoring — designed for a wardrobe that outlives the season.','hero.cta1':'Explore Collection','hero.cta2':'Discover the Brand',
     'home.featured.kicker':'Featured Collections','home.featured.title':'Curated by the House','home.featured.cta':'Explore','home.featured.all':'View all collections',
     'home.new.kicker':'Just Landed','home.new.title':'New Arrivals','home.new.cta':'View all new arrivals',
-    'home.statement.kicker':'Our Philosophy','home.statement.line1':'We believe elegance is','home.statement.line2':'restraint, not excess.','home.statement.body':'ÉLÉVÉ designs garments with disciplined silhouettes and enduring materials — pieces intended to be worn for a decade, not a season. Every seam is considered; nothing is decorative without purpose.',
+    'home.hero.kicker':'Autumn–Winter 2026 · The Equestrian Edit','home.hero.title1':'The Art of','home.hero.title2':'Modern Dressing','home.hero.sub':'Tailored silhouettes, honest cloth and the quiet discipline of the riding ring — a wardrobe built to outlive the season.','home.hero.cta1':'EXPLORE THE COLLECTION','home.hero.cta2':'DISCOVER THE HOUSE','home.hero.s1':'Couture Tailoring','home.hero.s1s':'Hand-finished in atelier','home.hero.s2':'Noble Materials','home.hero.s2s':'Wool, silk, cashmere','home.hero.s3':'Est. 2026','home.hero.s3s':'Tehran · Milan','home.polo.kicker':'The Polo Heritage','home.polo.title':'Riders, Fields & Fine Cloth','home.polo.sub':'From the ceremonial lawn to the city street — the equestrian edit translates riding attire into modern tailoring: structured shoulders, polished boots and cloth that moves like a stallion at canter.','home.polo.cta':'DISCOVER THE EDIT','home.marquee':'ÉLÉVÉ · The Art of Modern Dressing · Maison de Couture · Est. 2026 · Tehran','home.hero.kicker':'Autumn–Winter 2026 · The Equestrian Edit','home.hero.title1':'The Art of','home.hero.title2':'Modern Dressing','home.hero.sub':'Tailored silhouettes, honest cloth and the quiet discipline of the riding ring — a wardrobe built to outlive the season.','home.hero.cta1':'EXPLORE THE COLLECTION','home.hero.cta2':'DISCOVER THE HOUSE','home.hero.s1':'Couture Tailoring','home.hero.s1s':'Hand-finished in atelier','home.hero.s2':'Noble Materials','home.hero.s2s':'Wool, silk, cashmere','home.hero.s3':'Est. 2026','home.hero.s3s':'Tehran · Milan','home.polo.kicker':'The Polo Heritage','home.polo.title':'Riders, Fields & Fine Cloth','home.polo.sub':'From the ceremonial lawn to the city street — the equestrian edit translates riding attire into modern tailoring: structured shoulders, polished boots and cloth that moves like a stallion at canter.','home.polo.cta':'DISCOVER THE EDIT','home.marquee':'ÉLÉVÉ · The Art of Modern Dressing · Maison de Couture · Est. 2026 · Tehran','home.statement.kicker':'Our Philosophy','home.statement.line1':'We believe elegance is','home.statement.line2':'restraint, not excess.','home.statement.body':'ÉLÉVÉ designs garments with disciplined silhouettes and enduring materials — pieces intended to be worn for a decade, not a season. Every seam is considered; nothing is decorative without purpose.',
     'home.best.kicker':'Most Coveted','home.best.title':'Best Sellers','home.best.cta':'View all best sellers',
     'home.lookbook.kicker':'Editorial','home.lookbook.title':'The Autumn Lookbook','home.lookbook.cta':'View the lookbook',
     'home.news.kicker':'Newsletter','home.news.title':'Join the House list','home.news.body':'Receive private previews, collection releases and editorial stories. No noise — only what matters.','home.news.placeholder':'Your email address','home.news.cta':'Subscribe','home.news.consent':'I agree to receive communications from ÉLÉVÉ and accept the Privacy Policy.','home.news.ok':'Welcome to the House list. A confirmation has been recorded.','home.news.dup':'This email is already subscribed.','home.news.invalid':'Please enter a valid email address.','home.news.consentReq':'Please accept the privacy consent to subscribe.',
@@ -125,12 +130,17 @@ ELV.I18N = {
     'misc.loading':'Loading…','misc.qty':'Qty','misc.remove':'Remove','misc.optional':'optional','misc.of':'of'
   },
   fa: {
-    'nav.shop':'فروشگاه','nav.men':'مردانه','nav.women':'زنانه','nav.new':'تازه‌ها','nav.collections':'کالکشن‌ها','nav.best':'پرفروش‌ها','nav.about':'درباره','nav.contact':'تماس','nav.account':'حساب','nav.wishlist':'علاقه‌مندی‌ها','nav.bag':'سبد خرید','nav.search':'جستجو','nav.menu':'منو','nav.close':'بستن','nav.admin':'پنل مدیریت','nav.logout':'خروج','nav.login':'ورود','nav.register':'ثبت‌نام',
+    'nav.shop':'فروشگاه','nav.men':'مردانه','nav.women':'زنانه','nav.new':'تازه‌ها','nav.collections':'کالکشن‌ها','nav.best':'پرفروش‌ها','nav.about':'درباره','nav.contact':'تماس','nav.account':'حساب','nav.wishlist':'علاقه‌مندی‌ها','nav.bag':'سبد خرید','nav.search':'جستجو','nav.menu':'منو','nav.close':'بستن','nav.admin':'پنل مدیریت','nav.logout':'خروج','nav.login':'ورود','nav.register':'ثبت‌نام','nav.sound':'صدای محیطی',
+    'cin.ch1':'ورود','cin.ch2':'فلسفه','cin.ch3':'منتخب','cin.ch4':'صنعتگری','cin.ch5':'برگزیده','cin.ch6':'ادیتوریال',
+    'cin.silk.kicker':'آتلیه','cin.silk.title':'پارچه در حرکت','cin.silk.sub':'ابریشم به نور و هوا پاسخ می‌دهد — تار و پود را در تنفس تماشا کنید.',
+    'cin.explore':'کاوش','cin.view':'دیدن',
+    'cin.soundOn':'صدای محیطی فعال شد — هر زمان از هدر قابل قطع است.','cin.soundOff':'صدای محیطی قطع شد.',
+    'cin.soundStateOn':'صدا: روشن','cin.soundStateOff':'صدا: خاموش',
     'ann.close':'بستن اعلان',
     'hero.kicker':'کالکشن پاییز — زمستان','hero.title1':'هنر','hero.title2':'پوشیدنِ مدرن','hero.sub':'سیلوئت‌های معاصر، متریال صادقانه و دوختِ دقیق — طراحی‌شده برای گاردروبی که از فصل فراتر می‌رود.','hero.cta1':'مشاهده کالکشن','hero.cta2':'آشنایی با برند',
     'home.featured.kicker':'کالکشن‌های منتخب','home.featured.title':'انتخاب خانه','home.featured.cta':'مشاهده','home.featured.all':'همه کالکشن‌ها',
     'home.new.kicker':'تازه رسیده','home.new.title':'تازه‌ترین‌ها','home.new.cta':'مشاهده همه تازه‌ها',
-    'home.statement.kicker':'فلسفه ما','home.statement.line1':'معتقدیم زیبایی در','home.statement.line2':'دست‌داشتن است، نه زیاده‌روی.','home.statement.body':'الوه با سیلوئت‌های منظم و متریال ماندگار طراحی می‌کند — قطعاتی برای یک دهه، نه یک فصل. هر درز اندیشیده شده و هیچ جزئی بدون هدف تزئینی نیست.',
+    'home.hero.kicker':'پاییز–زمستان ۱۴۰۵ · کپسول سوارکاری','home.hero.title1':'هنرِ','home.hero.title2':'پوشیدنِ مدرن','home.hero.sub':'سیلوئت‌های خیاطی‌شده، پارچه‌های صادق و انضباطِ آرام میدانِ سوارکاری — گاردروبی که فصل‌ها را درمی‌نوردد.','home.hero.cta1':'کاوش کالکشن','home.hero.cta2':'درباره خانه','home.hero.s1':'خیاطی کوتور','home.hero.s1s':'اتم در آتلیه','home.hero.s2':'متریال نجیب','home.hero.s2s':'پشم، ابریشم، کشمیر','home.hero.s3':'از ۱۴۰۵','home.hero.s3s':'تهران · میلان','home.polo.kicker':'میراث پولو','home.polo.title':'سواران، میدان‌ها و پارچه‌های نجیب','home.polo.sub':'از چمن آیینی تا خیابانِ شهر — کپسول سوارکاری، انضباطِ پوشِ سواری را به خیاطیِ مدرن ترجمه می‌کند: شانه‌های ساختارمند، بوت‌های براق و پارچه‌ای که چون اسب در ترو می‌لغزد.','home.polo.cta':'کاوش کپسول','home.marquee':'ÉLÉVÉ · هنرِ پوشیدنِ مدرن · خانه کوتور · از ۱۴۰۵ · تهران','home.hero.kicker':'پاییز–زمستان ۱۴۰۵ · کپسول سوارکاری','home.hero.title1':'هنرِ','home.hero.title2':'پوشیدنِ مدرن','home.hero.sub':'سیلوئت‌های خیاطی‌شده، پارچه‌های صادق و انضباطِ آرام میدانِ سوارکاری — گاردروبی که فصل‌ها را درمی‌نوردد.','home.hero.cta1':'کاوش کالکشن','home.hero.cta2':'درباره خانه','home.hero.s1':'خیاطی کوتور','home.hero.s1s':'اتم در آتلیه','home.hero.s2':'متریال نجیب','home.hero.s2s':'پشم، ابریشم، کشمیر','home.hero.s3':'از ۱۴۰۵','home.hero.s3s':'تهران · میلان','home.polo.kicker':'میراث پولو','home.polo.title':'سواران، میدان‌ها و پارچه‌های نجیب','home.polo.sub':'از چمن آیینی تا خیابانِ شهر — کپسول سوارکاری، انضباطِ پوشِ سواری را به خیاطیِ مدرن ترجمه می‌کند: شانه‌های ساختارمند، بوت‌های براق و پارچه‌ای که چون اسب در ترو می‌لغزد.','home.polo.cta':'کاوش کپسول','home.marquee':'ÉLÉVÉ · هنرِ پوشیدنِ مدرن · خانه کوتور · از ۱۴۰۵ · تهران','home.statement.kicker':'فلسفه ما','home.statement.line1':'معتقدیم زیبایی در','home.statement.line2':'دست‌داشتن است، نه زیاده‌روی.','home.statement.body':'الوه با سیلوئت‌های منظم و متریال ماندگار طراحی می‌کند — قطعاتی برای یک دهه، نه یک فصل. هر درز اندیشیده شده و هیچ جزئی بدون هدف تزئینی نیست.',
     'home.best.kicker':'محبوب‌ترین‌ها','home.best.title':'پرفروش‌ها','home.best.cta':'مشاهده همه پرفروش‌ها',
     'home.lookbook.kicker':'ادیتوریال','home.lookbook.title':'لوک‌بوک پاییز','home.lookbook.cta':'مشاهده لوک‌بوک',
     'home.news.kicker':'خبرنامه','home.news.title':'به فهرست خانه بپیوندید','home.news.body':'پیش‌نمایش‌های خصوصی، عرضه کالکشن‌ها و روایت‌های ادیتوریال — بدون سروصدا.','home.news.placeholder':'ایمیل شما','home.news.cta':'عضویت','home.news.consent':'با دریافت ارتباطات از الوه و سیاست حفظ حریم خصوصی موافقم.','home.news.ok':'به فهرست خانه خوش آمدید. تأیید شما ثبت شد.','home.news.dup':'این ایمیل قبلاً عضو شده است.','home.news.invalid':'ایمیل معتبر وارد کنید.','home.news.consentReq':'برای عضویت، موافقت حفظ حریم خصوصی لازم است.',
@@ -174,7 +184,7 @@ ELV.store = {
   del(k) { localStorage.removeItem('eleve.' + k); }
 };
 
-ELV.state = { locale: ELV.store.get('prefs', { locale: 'en' }).locale || 'en' };
+ELV.state = { locale: ELV.store.get('prefs', { locale: 'fa' }).locale || 'fa' };
 ELV.setLocale = loc => {
   ELV.state.locale = loc;
   ELV.store.set('prefs', { locale: loc });
@@ -202,6 +212,9 @@ ELV.DB = {
   }
 };
 ELV.SEED_VERSION = 4;
+
+/* setting-or-i18n: admin override wins only when marked custom */
+ELV.sf = (o, f, k) => (o && o.custom && o[f] != null && o[f] !== '') ? ELV.esc(o[f]) : ELV.t(k);
 
 /* ---------- router ---------- */
 ELV.Router = {
@@ -252,8 +265,8 @@ ELV.Router = {
     if (route.opts.title !== false) {
       const head = document.querySelector('.page-head');
       view.classList.remove('view-enter'); void view.offsetWidth; view.classList.add('view-enter');
-      if (!route.opts.noScroll) window.scrollTo({ top: 0, behavior: 'auto' });
     }
+    if (!route.opts.noScroll) window.scrollTo({ top: 0, behavior: 'auto' });
     ELV.observeReveals();
     ELV.Header.updateChrome();
   },

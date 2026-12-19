@@ -16,7 +16,19 @@ ELV.icon = (function () {
     bag: '<path d="M6 8h12l1 13H5L6 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    star4: '<path d="M12 2c.6 4.4 3.6 7.4 8 8-4.4.6-7.4 3.6-8 8-.6-4.4-3.6-7.4-8-8 4.4-.6 7.4-3.6 8-8z"/>',
+    horseshoe: '<path d="M7 20v-6.5a5 5 0 0 1 10 0V20"/><path d="M7 16.6l2-.7M17 16.6l-2-.7M12 8.2v1.9"/>',
+    mallets: '<path d="M5 19l8.5-8.5"/><path d="M12 9l3.2-3.2a2.1 2.1 0 0 1 3 0a2.1 2.1 0 0 1 0 3L15 12z"/><path d="M19 19l-8.5-8.5"/><path d="M12 9L8.8 5.8a2.1 2.1 0 0 0-3 0a2.1 2.1 0 0 0 0 3L9 12z"/>',
+    laurel: '<path d="M7 20C5 14 6 8 11 4"/><path d="M7.2 15.5c2.6-.4 4.2-1.9 4.8-4.5M8 10.5c2-1 3.1-2.6 3.4-5.2"/>',
+    crest: '<path d="M12 2l8 2.4V12c0 4.8-3.3 8-8 9.8C7.3 20 4 16.8 4 12V4.4z"/><path d="M9.2 15.5V12a2.8 2.8 0 0 1 5.6 0v3.5"/><path d="M12 5.2l.8 1.6 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8L9.4 7.1l1.8-.3z"/>',
+    star4: '<path d="M12 2c.6 4.4 3.6 7.4 8 8-4.4.6-7.4 3.6-8 8-.6-4.4-3.6-7.4-8-8 4.4-.6 7.4-3.6 8-8z"/>',
+    horseshoe: '<path d="M7 20v-6.5a5 5 0 0 1 10 0V20"/><path d="M7 16.6l2-.7M17 16.6l-2-.7M12 8.2v1.9"/>',
+    mallets: '<path d="M5 19l8.5-8.5"/><path d="M12 9l3.2-3.2a2.1 2.1 0 0 1 3 0a2.1 2.1 0 0 1 0 3L15 12z"/><path d="M19 19l-8.5-8.5"/><path d="M12 9L8.8 5.8a2.1 2.1 0 0 0-3 0a2.1 2.1 0 0 0 0 3L9 12z"/>',
+    laurel: '<path d="M7 20C5 14 6 8 11 4"/><path d="M7.2 15.5c2.6-.4 4.2-1.9 4.8-4.5M8 10.5c2-1 3.1-2.6 3.4-5.2"/>',
+    crest: '<path d="M12 2l8 2.4V12c0 4.8-3.3 8-8 9.8C7.3 20 4 16.8 4 12V4.4z"/><path d="M9.2 15.5V12a2.8 2.8 0 0 1 5.6 0v3.5"/><path d="M12 5.2l.8 1.6 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8L9.4 7.1l1.8-.3z"/>',
     chevD: '<path d="M6 9l6 6 6-6"/>',
+    soundOn: '<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.3 5.7a9 9 0 0 1 0 12.6"/>',
+    soundOff: '<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/>',
     chevL: '<path d="M15 6l-6 6 6 6"/>',
     chevR: '<path d="M9 6l6 6-6 6"/>',
     trash: '<path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/>',
@@ -79,6 +91,7 @@ ELV.Header = {
       '<a href="#/" class="brand">ÉLÉVÉ</a></div>' +
       '<nav class="header-nav" aria-label="Primary">' + nav.map(([h, l]) => '<a href="' + h + '"' + (location.hash === h || (h !== '#/' && location.hash.startsWith(h)) ? ' aria-current="page"' : '') + '>' + l + '</a>').join('') + '</nav>' +
       '<div class="header-actions">' +
+      '<button class="icon-btn icon-btn--sound" id="sound-btn" aria-label="' + ELV.t('nav.sound') + '" aria-pressed="false" onclick="return ELV.Cinema.soundToggle(this)">' + ELV.icon('soundOff') + '</button>' +
       '<button class="icon-btn" aria-label="' + ELV.t('nav.search') + '" onclick="ELV.Header.toggleSearch()">' + ELV.icon('search') + '</button>' +
       '<button class="icon-btn" aria-label="' + ELV.t('nav.wishlist') + '" onclick="ELV.Router.go(\'#/account/wishlist\')">' + ELV.icon('heart') + (ELV.Wishlist.list().length ? '<span class="count">' + ELV.Wishlist.list().length + '</span>' : '') + '</button>' +
       '<button class="icon-btn" aria-label="' + ELV.t('nav.account') + '" onclick="ELV.Router.go(\'' + (u ? '#/account' : '#/login') + '\')">' + ELV.icon('user') + '</button>' +
@@ -98,6 +111,7 @@ ELV.Header = {
       (u ? '<a class="m-sub" href="#/account" onclick="ELV.Header.mobileNav(false)">' + ELV.t('nav.account') + '</a>' + (u.role === 'admin' ? '<a class="m-sub" href="#/admin" onclick="ELV.Header.mobileNav(false)">' + ELV.t('nav.admin') + '</a>' : '') + '<button class="m-sub" onclick="ELV.Header.logout()">' + ELV.t('nav.logout') + '</button>'
         : '<a class="m-sub" href="#/login" onclick="ELV.Header.mobileNav(false)">' + ELV.t('nav.login') + '</a><a class="m-sub" href="#/register" onclick="ELV.Header.mobileNav(false)">' + ELV.t('nav.register') + '</a>') +
       '<button class="m-sub" onclick="ELV.setLocale(\'' + (ELV.state.locale === 'en' ? 'fa' : 'en') + '\');ELV.Header.mobileNav(false)">' + (ELV.state.locale === 'en' ? 'فارسی' : 'English') + '</button>' +
+      '<button class="m-sub" onclick="return ELV.Cinema.soundToggle(this)">' + ELV.t(ELV.store.get('prefs', {}).elvSound ? 'cin.soundStateOn' : 'cin.soundStateOff') + '</button>' +
       '</div></div></div>';
     this.bindSearch();
     this.updateCounts();
@@ -152,7 +166,7 @@ ELV.Footer = {
     const col = (title, links) => '<div class="footer-col"><h4>' + title + '</h4><ul>' + links.map(([h, l]) => '<li><a href="' + h + '">' + l + '</a></li>').join('') + '</ul></div>';
     document.getElementById('site-footer').innerHTML = '<div class="container">' +
       '<div class="footer-grid">' +
-      '<div class="footer-brand"><a href="#/" class="brand">ÉLÉVÉ</a><p>' + ELV.t('footer.tagline') + '</p>' +
+      '<div class="footer-brand"><div class="footer-crest" aria-hidden="true">' + ELV.icon('crest') + '</div><a href="#/" class="brand">ÉLÉVÉ</a><p>' + ELV.t('footer.tagline') + '</p>' +
       '<div class="footer-social">' +
       '<a href="' + ELV.esc(s.social.instagram) + '" aria-label="Instagram" rel="noopener" target="_blank">' + ELV.icon('ig') + '</a>' +
       '<a href="' + ELV.esc(s.social.facebook) + '" aria-label="Facebook" rel="noopener" target="_blank">' + ELV.icon('fb') + '</a>' +
@@ -322,7 +336,8 @@ ELV.setMeta = (title, desc, canonical) => {
   const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', desc || '');
   const c = document.getElementById('meta-canonical'); if (c && canonical) c.setAttribute('href', canonical);
 };
-ELV.observeReveals = function () {
+ELV.observeReveals = function (force) {
+  if (ELV._plLock && !force) return;
   const els = document.querySelectorAll('.reveal:not(.in)');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.classList.add('in')); return; }
   const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.12 });

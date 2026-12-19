@@ -7,11 +7,11 @@ const daysAgo = n => new Date(Date.now() - n * 86400000).toISOString();
 
 ELV.SEED = {
   settings: {
-    storeName: 'ÉLÉVÉ', tagline: 'The Art of Modern Dressing', currency: 'USD', localeDefault: 'en',
-    announcement: { enabled: true, text: 'Complimentary signature shipping on orders over $500 · Autumn–Winter 2026' },
-    hero: { kicker: 'Autumn — Winter Collection', title1: 'The Art of', title2: 'Modern Dressing', sub: 'Contemporary silhouettes, honest materials and precise tailoring — designed for a wardrobe that outlives the season.', cta1: 'EXPLORE COLLECTION', cta2: 'DISCOVER THE BRAND', image: IMG + 'hero-main.jpg' },
-    statement: { kicker: 'Our Philosophy', line1: 'We believe elegance is', line2: 'restraint, not excess.', body: 'ÉLÉVÉ designs garments with disciplined silhouettes and enduring materials — pieces intended to be worn for a decade, not a season. Every seam is considered; nothing is decorative without purpose.' },
-    newsletter: { title: 'Join the House list', body: 'Receive private previews, collection releases and editorial stories. No noise — only what matters.' },
+    storeName: 'ÉLÉVÉ', tagline: 'هنرِ پوشیدنِ مدرن', currency: 'IRR', localeDefault: 'fa',
+    announcement: { enabled: true, text: 'ارسالِ امضادارِ خانه برای سفارش‌های ممتاز · پاییز–زمستان ۱۴۰۵' },
+    hero: { custom: false, kicker: 'Autumn — Winter Collection', title1: 'The Art of', title2: 'Modern Dressing', sub: 'Contemporary silhouettes, honest materials and precise tailoring — designed for a wardrobe that outlives the season.', cta1: 'EXPLORE COLLECTION', cta2: 'DISCOVER THE BRAND', image: IMG + 'hero-equestrian.jpg' },
+    statement: { custom: false, kicker: 'Our Philosophy', line1: 'We believe elegance is', line2: 'restraint, not excess.', body: 'ÉLÉVÉ designs garments with disciplined silhouettes and enduring materials — pieces intended to be worn for a decade, not a season. Every seam is considered; nothing is decorative without purpose.' },
+    newsletter: { custom: false, title: 'Join the House list', body: 'Receive private previews, collection releases and editorial stories. No noise — only what matters.' },
     lookbook: { title: 'The Autumn Lookbook', items: [ { img: IMG + 'lookbook-1.jpg', title: 'Morning Tailoring', sub: 'Look 01 — Ivory & Charcoal', col: 'ivory-tailoring' }, { img: IMG + 'collection-evening.jpg', title: 'After Dark', sub: 'Look 05 — Noir Satin', col: 'noir-automne' }, { img: IMG + 'lookbook-3.jpg', title: 'Silver Details', sub: 'Look 12 — Accessories', col: 'silver-line' }, { img: IMG + 'lookbook-2.jpg', title: 'The Long Walk', sub: 'Look 07 — Stone Overcoat', col: 'the-mens-edit' } ] },
     shipping: { freeThreshold: 500, methods: [ { id: 'std', name: 'Signature Delivery', eta: '4–6 business days', price: 18 }, { id: 'exp', name: 'Express Courier', eta: '1–2 business days', price: 38 } ] },
     taxRate: 0.08,
@@ -230,7 +230,7 @@ ELV.Seeder = {
     });
     const orders = ELV.buildOrders();
     const counters = { order: orders.length, payment: orders.length };
-    const payments = orders.filter(o => o.paymentRef).map(o => ({ id: o.paymentRef, orderId: o.id, provider: 'demo', status: o.paymentStatus, amount: o.total, currency: 'USD', intentAt: o.placedAt, capturedAt: o.placedAt, logs: [ { at: o.placedAt, event: 'intent.created' }, { at: o.placedAt, event: 'callback.verified' }, { at: o.placedAt, event: 'order.marked_paid' } ] }));
+    const payments = orders.filter(o => o.paymentRef).map(o => ({ id: o.paymentRef, orderId: o.id, provider: 'demo', status: o.paymentStatus, amount: o.total, currency: ELV.SEED.settings.currency, intentAt: o.placedAt, capturedAt: o.placedAt, logs: [ { at: o.placedAt, event: 'intent.created' }, { at: o.placedAt, event: 'callback.verified' }, { at: o.placedAt, event: 'order.marked_paid' } ] }));
     this.data = {
       meta: { seedVersion: ELV.SEED_VERSION, seededAt: now },
       settings: ELV.clone(S.settings), categories: ELV.clone(S.categories), collections: ELV.clone(S.collections),

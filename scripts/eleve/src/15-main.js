@@ -53,9 +53,37 @@
   R.add('/admin/diagnostics', ELV.Pages.adminDiagnostics, { admin: true });
 })();
 
+/* ---------------- preloader (signature opening sequence) ---------------- */
+ELV.Preloader = {
+  init() {
+    const pl = document.getElementById('preloader'); if (!pl) return;
+    const view = document.getElementById('view');
+    const reveal = () => { ELV._plLock = false; document.body.classList.remove('pl-lock'); view.classList.add('hero-go'); ELV.observeReveals(true); };
+    const finish = () => {
+      if (pl.dataset.done) return; pl.dataset.done = '1';
+      pl.classList.add('done'); reveal();
+      setTimeout(() => { try { pl.remove(); } catch (e) {} }, 900);
+    };
+    let reduced = false, seen = false;
+    try { reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; seen = !!sessionStorage.getItem('elv-pl'); sessionStorage.setItem('elv-pl', '1'); } catch (e) {}
+    if (reduced || seen) { pl.classList.add('instant'); setTimeout(reveal, 60); setTimeout(() => { try { pl.remove(); } catch (e) {} }, 200); return; }
+    ELV._plLock = true; document.body.classList.add('pl-lock');
+    let fired = false;
+    const once = fn => { if (fired) return; fired = true; fn(); };
+    const t0 = Date.now();
+    /* let the opening sequence breathe even on fast loads — release at ~1.9s or on late load */
+    const onLoad = () => once(() => setTimeout(finish, Math.max(120, 1900 - (Date.now() - t0))));
+    if (document.readyState === 'complete') onLoad();
+    else window.addEventListener('load', onLoad, { once: true });
+    setTimeout(() => once(onLoad), 2450); /* hard cap */
+  }
+};
+
 /* ---------------- boot ---------------- */
 ELV.boot = function () {
+  ELV.Preloader.init();
   ELV.DB.load();
+  try { const _h = ELV.DB.data.settings.hero; if (_h.image && _h.image.indexOf('hero-main.jpg') >= 0) _h.image = 'assets/img/hero-equestrian.jpg'; } catch (e) {}
   document.documentElement.lang = ELV.state.locale === 'fa' ? 'fa' : 'en';
   document.documentElement.dir = ELV.state.locale === 'fa' ? 'rtl' : 'ltr';
   window.addEventListener('hashchange', () => {
@@ -68,11 +96,27 @@ ELV.boot = function () {
     ELV.Header.render();
     ELV.Footer.render();
     ELV.Router.render();
+    if (ELV.Cinema) ELV.Cinema.onRoute();
   });
   ELV.Header.render();
   ELV.Footer.render();
   ELV.Router.render();
+  if (ELV.Cinema) ELV.Cinema.init();
   window.addEventListener('error', e => { if (e.message && !/ResizeObserver/.test(e.message)) ELV.toast('Error: ' + e.message, 'err'); });
+  /* hero parallax */
+  let _plTick = false;
+  window.addEventListener('scroll', () => {
+    if (_plTick) return; _plTick = true;
+    requestAnimationFrame(() => {
+      _plTick = false;
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth < 861) return;
+        const img = document.querySelector('.hero .hero-media img');
+        if (!img) return;
+        img.style.transform = 'translateY(' + Math.min(window.scrollY, 1000) * .16 + 'px)';
+      } catch (e) {}
+    });
+  }, { passive: true });
 };
 
 /* ---------------- embedded engineering test suite ---------------- */
@@ -96,11 +140,11 @@ ELV.runTests = function () {
     t('Totals: percent coupon math', () => { const lines = [{ lineTotal: 1000 }]; const tt = ELV.Totals.compute(lines, 'WELCOME10', 'std'); const th = ELV.DB.data.settings.shipping.freeThreshold; const ship = 1000 >= th ? 0 : 18; const taxable = 1000 - 100; return eq(tt.discount, 100) && eq(tt.tax, round2(taxable * ELV.DB.data.settings.taxRate)) && eq(tt.total, round2(taxable + ship + taxable * ELV.DB.data.settings.taxRate)) && tt.couponApplied.code === 'WELCOME10'; });
     t('Totals: free shipping threshold', () => ELV.Totals.compute([{ lineTotal: 900 }], null, 'std').shipping === 0);
     t('Cart: rejects out-of-stock add', () => { try { ELV.Cart.add('v_slp-chm-xs', 1); return false; } catch (e) { return true; } });
-    t('Cart: caps quantity at stock', () => { const v = ELV.Catalog.DB || null; try { ELV.Cart.add('v_tote-ivr-one', 10); return false; } catch (e) { return /stock/i.test(e.msg); } });
+    t('Cart: caps quantity at stock', () => { const v = ELV.Catalog.DB || null; try { ELV.Cart.add('v_tote-ivr-one', 10); return false; } catch (e) { return /stock|موجودی/i.test(e.msg); } });
     t('Order status: illegal transition rejected', () => { try { ELV.Orders.setStatus('o1', 'shipped', 'test'); return false; } catch (e) { return /Invalid transition/.test(e.msg); } });
     t('Catalog: filters compose (category+price)', () => { const r = ELV.Catalog.query({ cats: ['w-dresses'], min: 1000 }); return r.items.length > 0 && r.items.every(p => p.category === 'w-dresses' && ELV.Catalog.priceFor(p) >= 1000); });
     t('Catalog: search by SKU prefix', () => ELV.Catalog.query({ q: 'SLP' }).total > 0);
-    t('Auth: duplicate registration rejected', () => { try { ELV.Auth.register({ firstName: 'X', lastName: 'Y', email: 'customer@eleve.demo', password: 'Passw0rdX', confirm: 'Passw0rdX', terms: true }); return false; } catch (e) { return /account/i.test(e.msg); } });
+    t('Auth: duplicate registration rejected', () => { try { ELV.Auth.register({ firstName: 'X', lastName: 'Y', email: 'customer@eleve.demo', password: 'Passw0rdX', confirm: 'Passw0rdX', terms: true }); return false; } catch (e) { return /account|حساب/i.test(e.msg); } });
     t('Auth: password stretch deterministic', () => { const h1 = ELV.hashPassword('Test!123', 'salt-x'); const h2 = ELV.hashPassword('Test!123', 'salt-x'); const h3 = ELV.hashPassword('Test!124', 'salt-x'); return h1 === h2 && h1 !== h3; });
     t('i18n: EN/FA dictionaries complete', () => {
       const src = Array.from(document.scripts).map(s => s.textContent).join('');

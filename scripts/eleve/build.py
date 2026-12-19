@@ -8,7 +8,7 @@ OUT = pathlib.Path('/home/z/my-project/download/eleve')
 order = ['01-head.html', '02-styles-1.css', '03-styles-2.css', '04-shell.html',
          '05-core.js', '06-data.js', '07-engine.js', '08-ui.js',
          '09-pages-shop.js', '10-pages-cart.js', '11-pages-content.js',
-         '12-pages-account.js', '13-pages-admin.js', '14-pages-admin2.js', '15-main.js']
+         '12-pages-account.js', '13-pages-admin.js', '14-pages-admin2.js', '16-cinema.js', '15-main.js']
 
 parts = []
 for name in order:
@@ -21,13 +21,13 @@ html = '\n'.join(parts)
 
 # sanity checks
 checks = {
-    'script_open_count': html.count('<script>'),
+    'script_open_count': html.count('<script'),
     'script_close_count': html.count('</script>'),
     'style_open': html.count('<style>'),
     'style_close': html.count('</style>'),
 }
-assert checks['script_close_count'] == 1, f"script close != 1: {checks}"
-assert checks['script_close_count'] == 1, f"script close != 1: {checks}"
+assert checks['script_open_count'] == checks['script_close_count'], \
+    f"script open/close mismatch: {checks}"
 assert checks['style_open'] == 1 and checks['style_close'] == 1, f"style tags: {checks}"
 
 OUT.mkdir(parents=True, exist_ok=True)

@@ -60,3 +60,43 @@ sha256 RFC vector · HMAC RFC vector · XSS escaping · sale-price & variant-ove
 - Real payment provider credentials and webhook endpoint wiring (interface ready, test mode clearly labelled).
 - Email delivery (verification/reset mails) — reset codes are displayed in-app for the demo, documented.
 - Optional roadmap: React/Vite rebuild of the presentation layer against the same API contract; per-locale product content columns (schema specified).
+
+
+## Phase 7 — Maison Navy art direction + RTL drawer/menu bug fix (2026-12-11)
+
+**Bug 12 — Cart drawer & mobile menu invisible in RTL (critical):** the closed-state selector `html[dir="rtl"] .drawer .panel` (specificity 0,3,1) outranked the open-state `.drawer.open .panel` (0,3,0), so in Persian the cart drawer and the mobile nav panel stayed translated off-screen — tapping the bag icon dimmed the page but showed no drawer. Fixed by raising the open-state specificity (`html[dir="rtl"] .drawer.open .panel{transform:none}` and the same for `.mobile-nav.open .panel`). Re-verified in FA: drawer opens with line items, totals, coupon row; mobile nav opens from the inline-start edge.
+
+**Bug 13 — Routes with `title:false` never scrolled to top** on in-app navigation; the scroll call was nested inside the page-head branch. Moved to route-level guard (`!route.opts.noScroll`).
+
+**Art direction:** full visual transformation to a matte-navy equestrian identity (palette: midnight `#0A0F1C` → slate, pearl `#F2F0EA`, champagne `#C5A566`), original rights-clean artwork only:
+- Cinematic preloader: navy screen, self-drawing original equestrian crest (shield + horseshoe + laurel, stroke-dashoffset), letter-staggered wordmark, champagne progress line, ~1.9s release with hard cap, failsafe auto-hide at 4.4s, `prefers-reduced-motion` + same-session skip.
+- Homepage: full-bleed navy hero with generated equestrian campaign photograph, double champagne frame, rotating couture seal (circular textPath), giant É watermark, entrance choreography after preloader exit, scroll parallax (desktop, reduced-motion safe); original polo editorial band; navy marquee; midnight brand statement; navy news panel.
+- New original SVG glyphs (crest, horseshoe, crossed polo mallets, laurel, star4) in the sprite; crest in footer/hero.
+- Site-wide reskin: navy glass header (transparent-over-hero with −76px overlap), navy page-heads, champagne kickers/rule diamonds, gold CTA variant, admin sidebar navy with champagne active state, navy toasts/modals, product hover frames.
+- Typography evaluation: Estedad/Dana not available via reliable OFL CDN (404 on jsdelivr/unpkg); kept Vazirmatn (FA) + Cormorant Garamond/Jost (Latin) — documented decision.
+- Hero/statement/newsletter copy now locale-aware (`ELV.sf`): i18n keys by default, admin homepage editor overrides when saved (sets `custom:true`).
+- Generated editorial images (AI, rights-clean): hero-equestrian, editorial-polo, stable-portrait, equestrian-detail (latter two available as house stock in admin image picker).
+
+**Tests:** JS syntax check OK; embedded suite 25/25; e2e suite **43/43 PASS** (incl. fresh boot, PDP, coupon, 4-step checkout, HMAC gateway success + decline, tracking, registration, wishlist, admin flows, FA RTL, no horizontal overflow 360→1440). Cart drawer + mobile nav re-verified visually in FA at 390px and desktop.
+
+## Phase 8 — Cinematic upgrade: WebGL hero, Persian-first, Rial pricing (2026-12-19)
+
+**Locale & currency (single source):** the storefront now boots **Persian/RTL by default** (`localeDefault: 'fa'`, `<html lang="fa" dir="rtl">`, Persian SEO/OG meta) with prices formatted in **Iranian Rial (IRR)** through the one and only money path (`ELV.money` → `Intl.NumberFormat` with `settings.currency`). Admin keeps full control: prices, tax and shipping threshold are editable in Rial — stored integers were **not** auto-converted (no invented exchange rate); the payment-intent log now records `settings.currency` instead of a hardcoded USD.
+
+**Cinema layer (`src/16-cinema.js`, new build chunk):**
+- Tiered capability model (A desktop-GPU / B light / C CSS-only) honouring `prefers-reduced-motion`, device memory and pointer type.
+- Three.js hero scene: gold particle field (custom point shader, additive, twinkle), GLSL silk ribbon (analytic-normal sheen shader), Phong gilded torus-knot + glass shards (tier A), mouse-reactive camera with scroll dolly; IntersectionObserver + visibility pausing; WebGL failure → CSS golden-dust fallback; runtime CDN loader (three@0.158, gsap@3.12.5) with graceful degradation.
+- Silk-band section «پارچه در حرکت»: full-width fragment shader (flow waves, sheen, grain, edge mask), scroll-reactive uniform.
+- GSAP + ScrollTrigger storytelling: pinned hero dolly, clip-path mask reveals on collections/lookbook, polo parallax, product rise, marquee scroll drift — all skipped safely when GSAP/reduced-motion unavailable.
+- Custom cursor (gold dot + ring, EXPLORE state on media, magnetic CTAs) — fine pointers only, disabled in admin.
+- Opt-in ambient sound (WebAudio pad + air noise, interaction ticks via toast hook): header toggle with `aria-pressed`, mobile-menu item, preference persisted; nothing plays without explicit user action.
+- Chapter rail (۶ فصل) + scroll-progress hairline; preloader golden dust canvas + «خانه‌ای برای ظرافت» blessing + wordmark shimmer.
+- Estedad (variable, self-hosted in `assets/fonts/`, arabic+latin subsets) for Persian headings; Vazirmatn body.
+
+**Fixes surfaced by the suites:**
+- Replaced-element sizing: `#hero-webgl` needed explicit width/height (an absolutely-positioned canvas keeps its intrinsic 300×150 otherwise) + `ResizeObserver` in the renderer sizing path.
+- GSAP-scaled media escaped its frames → `overflow:hidden` clipping frames on collection/lookbook/polo/product media (no layout overflow 360→1440).
+- Embedded suite assertions made language-independent (`/stock|موجودی/`, `/account|حساب/`) since engine errors are localized now.
+- Mobile: sound toggle moved out of the 640px header into the mobile menu to keep the header within 360px.
+
+**Tests:** JS syntax OK; embedded suite **25/25**; e2e **46/46 PASS** (two new cinema checks: hero WebGL canvas mounted, chapter rail mounted; price/Rial, discount/tax/gateway/paid assertions updated for the fa/IRR defaults). Visual QA captured: full-size WebGL hero (particles + ribbon over the equestrian editorial) and silk-band shader section.

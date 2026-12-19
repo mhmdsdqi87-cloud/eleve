@@ -175,9 +175,9 @@ ELV.Pages.adminHomepage = function () {
     const items = s.lookbook.items.map((it, i) => ({ ...it, title: e.target['lkTitle' + i].value, sub: e.target['lkSub' + i].value, img: e.target['lkImg' + i].value, col: e.target['lkCol' + i].value }));
     ELV.Settings.update({
       announcement: { enabled: e.target.annEnabled.checked, text: e.target.annText.value },
-      hero: { kicker: e.target.heroKicker.value, title1: e.target.heroT1.value, title2: e.target.heroT2.value, sub: e.target.heroSub.value, cta1: e.target.heroCta1.value, cta2: e.target.heroCta2.value, image: e.target.heroImg.value },
-      statement: { kicker: e.target.stKicker.value, line1: e.target.stL1.value, line2: e.target.stL2.value, body: e.target.stBody.value },
-      newsletter: { title: e.target.nlTitle.value, body: e.target.nlBody.value },
+      hero: { custom: true, kicker: e.target.heroKicker.value, title1: e.target.heroT1.value, title2: e.target.heroT2.value, sub: e.target.heroSub.value, cta1: e.target.heroCta1.value, cta2: e.target.heroCta2.value, image: e.target.heroImg.value },
+      statement: { custom: true, kicker: e.target.stKicker.value, line1: e.target.stL1.value, line2: e.target.stL2.value, body: e.target.stBody.value },
+      newsletter: { custom: true, title: e.target.nlTitle.value, body: e.target.nlBody.value },
       lookbook: { ...s.lookbook, items }
     });
     ELV.toast(ELV.t('a.saved'), 'ok'); ELV.Header.render(); ELV.Router.rerender();

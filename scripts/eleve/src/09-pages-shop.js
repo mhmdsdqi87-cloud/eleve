@@ -11,31 +11,65 @@ ELV.Pages.home = function () {
   const newIn = ELV.Catalog.query({ preset: 'new', sort: 'newest', per: 8 }).items;
   const best = ELV.Catalog.query({ preset: 'best', sort: 'popular', per: 8 }).items;
   const cols = ELV.DB.data.collections.slice(0, 4);
+  const H = s.hero;
+  const marq = ELV.t('home.marquee');
+  const SEAL = '<div class="hero-seal" aria-hidden="true"><svg viewBox="0 0 150 150">' +
+    '<defs><path id="seal-c" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1 -112 0"/></defs>' +
+    '<circle cx="75" cy="75" r="72" fill="none" stroke="rgba(197,165,102,.4)" stroke-width="1"/>' +
+    '<g class="seal-ring"><text font-size="9.5" letter-spacing="3.4" fill="#C5A566" font-family="Jost,Georgia,serif"><textPath href="#seal-c">\u00c9L\u00c9V\u00c9 \u00b7 MAISON DE COUTURE \u00b7 EST. 2026 \u00b7 TEHRAN \u00b7</textPath></text></g>' +
+    '<circle cx="75" cy="75" r="38" fill="none" stroke="rgba(197,165,102,.35)" stroke-width="1"/>' +
+    '<g transform="translate(63,62)" stroke="#C5A566" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M6 24v-8a6 6 0 0 1 12 0v8"/><path d="M6 20l2.4-.8M18 20l-2.4-.8M12 9.5v2"/></g>' +
+    '</svg></div>';
   document.getElementById('view').innerHTML =
-    '<section class="hero"><div class="hero-grid">' +
-    '<div class="hero-copy"><div class="kicker reveal">' + ELV.esc(s.hero.kicker) + '</div>' +
-    '<h1 class="reveal reveal-d1">' + ELV.esc(s.hero.title1) + '<em>' + ELV.esc(s.hero.title2) + '</em></h1>' +
-    '<p class="reveal reveal-d2">' + ELV.esc(s.hero.sub) + '</p>' +
-    '<div class="hero-ctas reveal reveal-d3"><a class="btn btn--primary" href="#/shop">' + ELV.esc(s.hero.cta1) + '</a><a class="btn btn--ghost" href="#/about">' + ELV.esc(s.hero.cta2) + '</a></div></div>' +
-    '<div class="hero-media reveal"><img src="' + s.hero.image + '" alt="ÉLÉVÉ — ' + ELV.esc(s.hero.kicker) + '" fetchpriority="high"><div class="veil"></div></div>' +
+    '<section class="hero" id="top">' +
+    '<div class="hero-media"><img src="' + H.image + '" alt="ÉLÉVÉ — ' + ELV.t('home.hero.kicker') + '" fetchpriority="high"></div>' +
+    '<canvas id="hero-webgl" aria-hidden="true"></canvas><div class="hero-dust" aria-hidden="true"></div>' +
+    '<div class="hero-veil"></div><div class="hero-pattern"></div><div class="hero-frame" aria-hidden="true"></div>' +
+    '<div class="container hero-inner"><div class="hero-copy">' +
+    '<div class="hero-crest" aria-hidden="true" style="--hd:.05s">' + ELV.icon('crest') + '</div>' +
+    '<div class="kicker" style="--hd:.15s">' + ELV.sf(H, 'kicker', 'home.hero.kicker') + '</div>' +
+    '<h1 style="--hd:.25s">' + ELV.sf(H, 'title1', 'home.hero.title1') + '<em>' + ELV.sf(H, 'title2', 'home.hero.title2') + '</em></h1>' +
+    '<p style="--hd:.35s">' + ELV.sf(H, 'sub', 'home.hero.sub') + '</p>' +
+    '<div class="hero-ctas" style="--hd:.45s"><a class="btn btn--gold" href="#/shop">' + ELV.sf(H, 'cta1', 'home.hero.cta1') + '</a><a class="btn btn--ghost" href="#/about">' + ELV.sf(H, 'cta2', 'home.hero.cta2') + '</a></div>' +
+    '<div class="hero-stats" style="--hd:.6s">' +
+    '<div class="hs"><b>' + ELV.t('home.hero.s1') + '</b><span>' + ELV.t('home.hero.s1s') + '</span></div>' +
+    '<div class="hs"><b>' + ELV.t('home.hero.s2') + '</b><span>' + ELV.t('home.hero.s2s') + '</span></div>' +
+    '<div class="hs"><b>' + ELV.t('home.hero.s3') + '</b><span>' + ELV.t('home.hero.s3s') + '</span></div>' +
+    '</div></div></div>' +
+    '<div class="hero-mark" aria-hidden="true">É</div>' +
+    SEAL +
+    '<a class="hero-scroll" role="button" tabindex="0" onclick="document.getElementById(\'home-feat\').scrollIntoView({behavior:\'smooth\'})" aria-label="' + ELV.t('home.featured.title') + '">' + ELV.icon('chevD') + '</a>' +
+    '</section>' +
+
+    '<section class="polo-band" id="home-polo"><div class="polo-band-grid">' +
+    '<div class="media"><img src="assets/img/editorial-polo.jpg" alt="' + ELV.t('home.polo.title') + '" loading="lazy"></div>' +
+    '<div class="copy"><div class="orn-frame" aria-hidden="true"></div>' +
+    '<div class="kicker reveal">' + ELV.t('home.polo.kicker') + '</div>' +
+    '<h2 class="reveal reveal-d1">' + ELV.t('home.polo.title') + '</h2>' +
+    '<p class="reveal reveal-d2">' + ELV.t('home.polo.sub') + '</p>' +
+    '<a class="btn btn--gold reveal reveal-d3" href="#/collections">' + ELV.t('home.polo.cta') + '</a></div>' +
     '</div></section>' +
 
-    '<section class="section"><div class="container"><div class="section-head reveal"><h2>' + ELV.t('home.featured.title') + '</h2><div class="rule"></div><a class="link-u" href="#/collections">' + ELV.t('home.featured.all') + '</a></div>' +
+    '<section class="section" id="home-feat"><div class="container"><div class="section-head reveal"><h2>' + ELV.t('home.featured.title') + '</h2><div class="rule"></div><a class="link-u" href="#/collections">' + ELV.t('home.featured.all') + '</a></div>' +
     '<div class="collection-grid">' + cols.map(c => '<a class="collection-card reveal" href="#/collection/' + c.slug + '"><img src="' + c.image + '" alt="' + ELV.esc(c.name) + '" loading="lazy"><div class="info"><h3>' + ELV.esc(c.name) + '</h3><p>' + ELV.esc(c.description) + '</p><span class="link-u">' + ELV.t('home.featured.cta') + '</span></div></a>').join('') + '</div></div></section>' +
 
     '<section class="section section--soft"><div class="container"><div class="section-head reveal"><h2>' + ELV.t('home.new.title') + '</h2><div class="rule"></div><a class="link-u" href="#/new">' + ELV.t('home.new.cta') + '</a></div>' + ELV.gridProducts(newIn) + '</div></section>' +
 
-    '<section class="brand-statement"><div class="container reveal"><div class="kicker">' + ELV.t('home.statement.kicker') + '</div><h2>' + ELV.esc(s.statement.line1) + ' <em>' + ELV.esc(s.statement.line2) + '</em></h2><p>' + ELV.esc(s.statement.body) + '</p><a class="link-u mt-4" href="#/about" style="display:inline-block">' + ELV.t('nav.about') + '</a></div></section>' +
+    '<section class="marquee" aria-hidden="true"><div class="marquee-track"><span>' + marq + '</span><span>' + marq + '</span></div></section>' +
+
+    '<section class="brand-statement"><div class="container reveal"><div class="kicker kicker--center">' + ELV.t('home.statement.kicker') + '</div><h2>' + ELV.sf(s.statement, 'line1', 'home.statement.line1') + ' <em>' + ELV.sf(s.statement, 'line2', 'home.statement.line2') + '</em></h2><p>' + ELV.sf(s.statement, 'body', 'home.statement.body') + '</p><a class="link-u mt-4" href="#/about" style="display:inline-block">' + ELV.t('nav.about') + '</a></div></section>' +
+
+    '<section class="silk-band" id="home-silk"><canvas id="silk-webgl" aria-hidden="true"></canvas><div class="silk-copy reveal"><div class="kicker kicker--center">' + ELV.t('cin.silk.kicker') + '</div><h2>' + ELV.t('cin.silk.title') + '</h2><p>' + ELV.t('cin.silk.sub') + '</p></div></section>' +
 
     '<section class="section"><div class="container"><div class="section-head reveal"><h2>' + ELV.t('home.best.title') + '</h2><div class="rule"></div><a class="link-u" href="#/best">' + ELV.t('home.best.cta') + '</a></div>' + ELV.gridProducts(best) + '</div></section>' +
 
     '<section class="section section--soft"><div class="container"><div class="section-head reveal"><h2>' + ELV.t('home.lookbook.title') + '</h2><div class="rule"></div></div>' +
     '<div class="lookbook-grid">' + s.lookbook.items.map((it, i) => '<figure class="reveal look-' + 'abcd'[i % 4] + '" onclick="ELV.Router.go(\'#/collection/' + (it.col || 'shop') + '\')"><img src="' + it.img + '" alt="' + ELV.esc(it.title) + '" loading="lazy"><figcaption>' + ELV.esc(it.title) + '<span style="display:block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-top:.3rem">' + ELV.esc(it.sub) + '</span></figcaption></figure>').join('') + '</div></div></section>' +
 
-    '<section class="section"><div class="container" style="max-width:640px;text-align:center"><div class="kicker reveal">' + ELV.t('home.news.kicker') + '</div><h2 class="reveal" style="font-size:var(--fs-h2)">' + ELV.esc(s.newsletter.title) + '</h2><p class="lead reveal mt-3" style="margin-inline:auto">' + ELV.esc(s.newsletter.body) + '</p>' +
+    '<section class="section"><div class="container"><div class="news-panel"><div class="kicker kicker--center reveal">' + ELV.t('home.news.kicker') + '</div><h2 class="reveal" style="font-size:var(--fs-h2)">' + ELV.sf(s.newsletter, 'title', 'home.news.title') + '</h2><p class="lead reveal mt-3" style="margin-inline:auto">' + ELV.sf(s.newsletter, 'body', 'home.news.body') + '</p>' +
     '<form class="mt-4" onsubmit="return ELV.Pages.newsletterSubmit(this)" style="text-align:start">' +
     '<div class="row" style="display:flex;gap:var(--sp-2)"><div class="field" style="flex:1;margin:0"><label class="visually-hidden" for="nl-email">Email</label><input id="nl-email" type="email" name="email" placeholder="' + ELV.t('home.news.placeholder') + '" required></div><button class="btn btn--primary" type="submit">' + ELV.t('home.news.cta') + '</button></div>' +
-    '<label class="checkbox-row mt-3" style="color:var(--gray)"><input type="checkbox" name="consent"><span>' + ELV.t('home.news.consent') + '</span></label></form></div></section>';
+    '<label class="checkbox-row mt-3" style="color:var(--gray)"><input type="checkbox" name="consent"><span>' + ELV.t('home.news.consent') + '</span></label></form></div></div></section>';
   ELV.observeReveals();
 };
 ELV.Pages.newsletterSubmit = function (form) {
